@@ -1,6 +1,15 @@
 # yaml-language-server: $schema=../../.json_schemas/module.json
 
+# Linux only: on macOS CONFIG_DIR is ~/Library/Application Support, where
+# Ghostty does not look, and Ghostty has no Windows build.
+os:
+-   linux
 on_events:
     theme_apply:
     -   action: file
         target: '{{CONFIG_DIR}}/ghostty/pimp'
+    -   action: if_running
+        program_name: ghostty
+    # Ghostty reloads its config on SIGUSR2.
+    -   action: shell
+        command: pkill -USR2 ghostty
