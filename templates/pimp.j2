@@ -1,7 +1,7 @@
 font-family = "{{ font.mono.family }}"
 font-size = {{ font.mono.size }}
 background-opacity = {{ opacity.terminal }}
-# background-blur-radius = {{ blur.strength + blur.passes }}
+# background-blur = {{ "true" if blur.enabled else "false" }}
 window-padding-x = {{ padding.x }}
 window-padding-y = {{ padding.y }}
 # window-padding-color = "#000000"
@@ -26,5 +26,5 @@ palette = 15={{ term.color15 }}
 background = {{ term.color0 }}
 foreground = {{ term.color15 }}
 cursor-color = {{ term.color15 }}
-selection-background = {{ accent.bg }}
-selection-foreground = {{ accent.fg }}
+selection-background = {{ accent.bg.hex }}
+selection-foreground = {{ accent.fg.hex }}
