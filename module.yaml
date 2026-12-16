@@ -11,5 +11,7 @@ on_events:
     -   action: if_running
         program_name: ghostty
     # Ghostty reloads its config on SIGUSR2.
+    # The names are exact so the signal skips other processes, such as ghostty-helper
+    # (SIGUSR1/2 end a process that does not handle them). .NAME-wrap.* is the Nix wrapper.
     -   action: shell
-        command: pkill -USR2 ghostty
+        command: pkill -USR2 -x 'ghostty|\.ghostty-wrap.*'
